@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro + Clima da Cidade</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="floating-bg"></div>
+    <div class="floating-bg"></div>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-user-plus"></i> Cadastro Para procurar o clima do seu estado</h1>
+            <p class="subtitle">Sistema cadastro de clientes e consulta do clima</p>
+        </header>
+        
+        <div class="app-container">
+            <div class="left-panel">
+                <div class="card">
+                    <h2><i class="fas fa-user-edit"></i> Cadastro de Cliente</h2>
+                    <form id="clientForm">
+                        <div class="form-group">
+                            <label for="nome"><i class="fas fa-user"></i> Nome Completo</label>
+                            <input type="text" id="nome" placeholder="Digite o nome completo" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> E-mail</label>
+                            <input type="email" id="email" placeholder="seu@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefone"><i class="fas fa-phone"></i> Telefone</label>
+                            <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cep"><i class="fas fa-map-marker-alt"></i> CEP</label>
+                            <div class="cep-search">
+                                <input type="text" id="cep" maxlength="9"  placeholder="00000-000" required>
+                                <button type="button" id="searchCep"  onclick="buscarCep()"class="secondary">
+                                    <i class="fas fa-search"></i> Buscar
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="logradouro"><i class="fas fa-road"></i> Logradouro</label>
+                            <input type="text" id="logradouro" placeholder="Rua, Avenida, etc." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bairro"><i class="fas fa-map"></i> Bairro</label>
+                            <input type="text" id="bairro" placeholder="Nome do bairro" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cidade"><i class="fas fa-city"></i> Cidade</label>
+                            <input type="text" id="cidade" placeholder="Nome da cidade" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="estado"><i class="fas fa-flag"></i> Estado</label>
+                            <input type="text" id="estado" maxlength="2" placeholder="UF" required>
+                        </div>
+                        
+                        <button type="submit">
+                            <i class="fas fa-save"></i> Cadastrar Cliente
+                        </button>
+                    </form>
+                    
+                    <div id="formMessage" class="message hidden"></div>
+                </div>
+                
+                <div class="card client-list">
+                    <h2><i class="fas fa-users"></i> Clientes Cadastrados</h2>
+                    <div id="clientList">
+                        <div class="empty-state">
+                            <i class="fas fa-users"></i>
+                            <p>Nenhum cliente cadastrado ainda</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <div class="card">
+                    <h2><i class="fas fa-cloud-sun"></i> Clima da Cidade</h2>
+                    <div id="weatherInfo" class="weather-info">
+                        <div class="empty-state">
+                            <i class="fas fa-cloud"></i>
+                            <p>Cadastre um cliente para ver o clima da sua cidade</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
